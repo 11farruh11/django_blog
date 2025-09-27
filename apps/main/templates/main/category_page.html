@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Категория: {{ category.name }}
+{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-2">
+        <ul class="list-group list-group-action">
+            {% for key, value in sorting_data.items %}
+            <li class="list-group-item list-group-item-action">
+                {% if request.GET.sort == value.0 %}
+                <a href="?sort={{value.1}}{{page_query}}">{{ key }}</a>
+                {% else %}
+                <a href="?sort={{value.0}}{{page_query}}">{{ key }}</a>
+                {% endif %}
+            </li>
+            {% endfor %}
+<!--            <li class="list-group-item list-group-item-action"><a href="?sort=views">По просмотрам</a></li>-->
+<!--            <li class="list-group-item list-group-item-action"><a href="?sort=created_at">По Дате</a></li>-->
+        </ul>
+    </div>
+    <div class="col-10">
+        <div class="mb-4 row row-gap-4">
+        {% for article in articles %}
+            <div class="col-4">{% include 'components/_article-card.html' %}</div>
+            {%endfor%}
+
+        </div>
+
+
+    </div>
+    {% include 'components/_pagination.html' %}
+    </div>
+{% endblock %}

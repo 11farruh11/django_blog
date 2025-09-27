@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Главная страница
+{% endblock %}
+
+
+
+{% block content %}
+<div class="row mt-4 row-gap-4 mb-4 ">
+
+        {% for article in articles %}
+        <div class="col-3">{% include 'components/_article-card.html' %}</div>
+        {% endfor %}
+</div>
+
+{% include 'components/_pagination.html' %}
+{% endblock %}

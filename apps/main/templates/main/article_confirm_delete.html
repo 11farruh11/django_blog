@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Удаленние статьи: {{ article.title }}
+{% endblock %}
+
+
+{% block content %}
+<form action="" class="mt-5" method="post">
+    {% csrf_token %}
+    <h2 class="text-center mb-5">Удаление статьи: {{ article.title }}</h2>
+    <p>Вы действительно хотите удалить данную статью? Это действие необратимо!!!</p>
+    <input type="submit" value="Да,удалить" class="btn btn-dark">
+    <a href="{{ article.get_absolute_url }}" class="btn btn-primary">Вернуться обратно</a>
+</form>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+{{ author.username }}
+{% endblock %}
+
+
+{% block content %}
+<div class="my-4">
+        <ul class="list-group list-group-action">
+                <li class="list-group-item list-group-item-action"><b>Username: </b>{{ author.username|title }}</li>
+                <li class="list-group-item list-group-item-action"><b>Email:</b>{{ author.email }}</li>
+                <li class="list-group-item list-group-item-action"><b>Registered at: </b>{{ author.data_joined }}</li>
+                <li class="list-group-item list-group-item-action"><b>Total views: </b>{{ total_views }}</li>
+                <li class="list-group-item list-group-item-action"><b>Total comments: </b>{{ total_comments }}</li>
+                <li class="list-group-item list-group-item-action"><b>Total likes: </b>{{ total_likes }}</li>
+                <li class="list-group-item list-group-item-action"><b>Total dislikes: </b>{{ total_dislikes }}</li>
+<!--                <li class="list-group-item list-group-item-action"><b></b></li>-->
+        </ul>
+</div>
+<div class="row mt-4 row-gap-4 mb-4 ">
+
+        {% for article in articles %}
+        <div class="col-3">{% include 'components/_article-card.html' %}</div>
+        {% empty %}
+        <h2 class="text-center">Пользователь ещё не добавил статьи</h2>
+        {% endfor %}
+</div>
+
+{% include 'components/_pagination.html' %}
+{% endblock %}
